@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal News Tab",
+  "version": "1.0.0",
+  "description": "High-signal personal news feed for developers and engineers. Zero algorithms, zero trackers.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://substack.com/*",
+        "https://*.substack.com/*"
+      ],
+      "js": ["substack_sync.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
