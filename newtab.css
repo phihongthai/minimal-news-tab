@@ -363,6 +363,81 @@ body {
   background: rgba(244, 63, 94, 0.1);
 }
 
+/* Permission Banner & Settings Enhancements */
+.rss-permission-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 24px;
+  background: rgba(56, 189, 248, 0.08);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  color: var(--text-body);
+  font-size: 13.5px;
+}
+
+.select-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  color: var(--text-main);
+  padding: 7px 10px;
+  font-size: 13px;
+  outline: none;
+}
+
+.city-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.city-result-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-hover);
+  color: var(--accent-blue);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.city-result-btn:hover {
+  background: var(--bg-surface-hover);
+}
+
+.city-result-empty {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.starter-packs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feed-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.feed-status-dot.status-ok { background-color: var(--accent-emerald); }
+.feed-status-dot.status-err { background-color: var(--accent-rose); }
+.feed-status-dot.status-paused { background-color: var(--text-faint); }
+.feed-status-dot.status-idle { background-color: var(--accent-amber); }
+
+.feed-toggle-wrap {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.feed-row-disabled {
+  opacity: 0.5;
+}
+
 .btn-sm {
   padding: 5px 10px;
   font-size: 12px;

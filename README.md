@@ -1,27 +1,26 @@
-# Minimal News Tab (Chrome Extension)
+# Minimal News Tab
 
-Chrome extension thay thế trang New Tab bằng bảng tin RSS hiệu năng cao, không thuật toán gợi ý, không quảng cáo, tối ưu cho kỹ sư / DevOps / đầu tư vĩ mô.
+High-signal, zero-bloat New Tab RSS/Substack reader and local weather dashboard built for Chrome (Manifest V3).
 
-## Tính năng chính
-- **Tốc độ < 10ms:** Đọc dữ liệu từ `chrome.storage.local` ngay khi mở tab mới. Cache tự động refresh ngầm sau mỗi 15 phút mà không chặn UI.
-- **Không dính CORS:** Khai báo `host_permissions: ["*://*/*"]` trong Manifest V3 cho phép fetch XML/RSS trực tiếp từ mọi domain.
-- **Phân chia 4 cột mạch lạc:**
-  1. `Systems & Security`: Hacker News, Ars Technica, The Register, Krebs on Security.
-  2. `Markets & Macro`: MarketWatch Realtime, Wall Street Journal World News.
-  3. `Engineering & Craft`: Cloudflare Blog, Simon Willison, Dan Luu.
-  4. `Substack & Deep Dives`: The Pragmatic Engineer, ByteByteGo, Astral Codex Ten, The Overshoot.
-- **Đồng bộ trực tiếp Trang chủ cá nhân Substack:** Sử dụng quyền `cookies` trong Chrome để tự động gọi API `https://substack.com/api/v1/reader/posts` với session đã đăng nhập của bạn. Toàn bộ các tác giả bạn follow sẽ đổ thẳng về cột Substack mà không cần thêm từng link lẻ.
-- **Biểu đồ đường cong nhiệt độ 7 ngày:** Tích hợp trạm Open-Meteo Hà Nội với biểu đồ Bezier thể hiện trực quan diễn biến nhiệt độ ngày/đêm.
-- **Bộ lọc tìm kiếm tức thì (`/` hoặc `Cmd + K`):** Lọc bài viết thời gian thực trên toàn bộ các cột.
-- **Đánh dấu đã đọc:** Click bài nào sẽ tự động mờ bài đó đi để dễ phân biệt.
-- **Quản lý Feed linh hoạt:** Nút `Feeds` góc trên cho phép thêm/xóa feed, test URL trực tiếp trước khi lưu, Reset về mặc định, hoặc Export/Import JSON để sao lưu.
+## Features
+- **Editorial Layout**: Hero Spotlight, 2-column Deep Dives grid with excerpts, and a tabbed right rail (`Systems & Dev`, `Markets & Macro`, `Indie & Creator`).
+- **Curated Starter Packs**: 1-click packs for Systems & Engineering, AI & LLM Engineering, Science/Math Visuals, Finance & Valuation, and Indie Hacking.
+- **Local Weather Strip**: Live temperature, condition, and 7-day forecast via Open-Meteo with customizable city search.
+- **Privacy-First & CWS-Ready**: Zero trackers, zero backend servers, `optional_host_permissions` granted on demand, XSS-sanitized rendering, and EN/VI localization.
+- **Backup & Restore**: Import/Export JSON configs and OPML feed lists, plus per-feed enable/disable toggles and live fetch status dots.
 
-## Cách cài đặt vào Chrome (Chỉ mất 30 giây)
-1. Mở Chrome, gõ vào thanh địa chỉ: `chrome://extensions/`
-2. Bật công tắc **"Developer mode"** (Chế độ dành cho nhà phát triển) ở góc trên bên phải.
-3. Bấm nút **"Load unpacked"** (Tải tiện ích đã giải nén) ở góc trên bên trái.
-4. Chọn thư mục:
-   ```
-   /Users/phihongthai/minimal-news-tab
-   ```
-5. Mở một tab mới (`Cmd + T`) để trải nghiệm.
+## Architecture
+- `manifest.json` — Manifest V3 with `_locales` (`en`, `vi`), `storage`, and `optional_host_permissions`.
+- `newtab.html` / `newtab.css` — New Tab dashboard UI.
+- `js/newtab.js` — App initialization, editorial renderer, settings modal.
+- `js/rss.js` — RSS/Atom parser, timeout handling, and optional host permission requests.
+- `js/weather.js` — Open-Meteo weather & geocoding client.
+- `js/presets.js` — Curated Starter Packs.
+- `js/storage.js` — `chrome.storage.local` wrapper with read-history pruning.
+- `js/utils.js` — HTML escaping, HTTP/HTTPS URL sanitization, safe HTML stripping.
+- `js/i18n.js` — EN/VI UI strings.
+
+## Package for Chrome Web Store
+```bash
+zip -r minimal-news-tab.zip manifest.json newtab.html newtab.css icons/ _locales/ js/
+```

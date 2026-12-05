@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Minimal News Tab",
+    "description": "Tên tiện ích"
+  },
+  "extDescription": {
+    "message": "Trang New Tab đọc tin RSS & Substack chất lượng cao kèm dự báo thời tiết. Không thuật toán, không theo dõi.",
+    "description": "Mô tả tiện ích"
+  }
+}

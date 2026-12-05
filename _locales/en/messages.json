@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Minimal News Tab",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "High-signal personal RSS & Substack news feed with local weather on your New Tab. Zero algorithms, zero trackers.",
+    "description": "Extension description"
+  }
+}
